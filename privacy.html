@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy | Larkspur Outfitters (Fictional Demo)</title>
+
+  <!-- ============================================================
+       CONSENT SCRIPT GOES HERE
+       Paste your consent / cookie banner script as the FIRST script
+       in <head> on every page so it can block the tags below.
+       ============================================================ -->
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Fake tracking tags, one file per consent category -->
+  <script src="js/essential.js" data-category="essential"></script>
+  <script src="js/analytics.js" data-category="analytics"></script>
+  <script src="js/marketing.js" data-category="marketing"></script>
+  <script src="js/personalization.js" data-category="personalization"></script>
+</head>
+<body>
+  <div class="notice">This is a fictional demo website for testing purposes. Larkspur Outfitters is not a real company.</div>
+
+  <header>
+    <div class="wrap">
+      <a class="logo" href="index.html">Larkspur Outfitters</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html" class="active">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero small">
+    <div class="wrap">
+      <h1>Privacy &amp; cookies</h1>
+      <p>Sample policy text for a fictional company. Not legal advice.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Privacy policy</h2>
+      <p>Larkspur Outfitters (a fictional company) collects the information you give us, such as your name and email when you contact us or sign up for our newsletter, and information collected automatically through cookies and similar technologies.</p>
+      <p>We use this information to run the site, understand how it is used, show relevant offers, and remember your preferences. You can change your cookie choices at any time using the Cookie Settings link in the footer.</p>
+    </div>
+  </section>
+
+  <section class="alt" id="cookies">
+    <div class="wrap">
+      <h2>Cookies used on this site</h2>
+      <table>
+        <tr><th>Name</th><th>Category</th><th>Purpose</th><th>Duration</th></tr>
+        <tr><td>lk_session</td><td>Essential</td><td>Keeps your session working</td><td>Session</td></tr>
+        <tr><td>lk_analytics_id</td><td>Analytics</td><td>Counts page views</td><td>1 year</td></tr>
+        <tr><td>lk_ad_pixel</td><td>Marketing</td><td>Measures ad conversions</td><td>90 days</td></tr>
+        <tr><td>lk_recently_viewed</td><td>Personalization</td><td>Remembers pages you viewed (local storage)</td><td>Persistent</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="do-not-sell">
+    <div class="wrap">
+      <h2>Do Not Sell or Share My Personal Information</h2>
+      <p>You can opt out of the sale or sharing of your personal information by updating your cookie preferences or contacting us through the form on our About page.</p>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <h2>Cookie debug panel</h2>
+      <p style="margin-bottom:16px;color:var(--muted)">Shows which test cookies and storage items are currently set, so you can check what your consent tool blocked.</p>
+      <button class="btn" onclick="renderDebug()" style="margin-bottom:16px">Refresh</button>
+      <div id="cookie-debug"></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p style="margin-bottom:12px">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="privacy.html#cookies">Cookie Settings</a>
+        <a href="privacy.html#do-not-sell">Do Not Sell or Share My Personal Information</a>
+      </p>
+      <p>&copy; 2026 Larkspur Outfitters (fictional). Demo site for testing only.</p>
+    </div>
+  </footer>
+  <script>
+    function renderDebug() {
+      var cookies = document.cookie ? document.cookie.split("; ").join("\n") : "(none)";
+      var ls = "(none)";
+      try {
+        ls = Object.keys(localStorage).filter(function (k) { return k.indexOf("lk_") === 0; })
+          .map(function (k) { return k + " = " + localStorage.getItem(k); }).join("\n") || "(none)";
+      } catch (e) {}
+      document.getElementById("cookie-debug").textContent = "COOKIES\n" + cookies + "\n\nLOCAL STORAGE\n" + ls;
+    }
+    renderDebug();
+  </script>
+</body>
+</html>
