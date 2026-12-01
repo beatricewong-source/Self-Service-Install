@@ -9,17 +9,11 @@
 
   <link rel="stylesheet" href="styles.css">
 
-  <!-- Fake tracking tags, one file per consent category, injected after a 3-second delay -->
-  <script>
-    setTimeout(function () {
-      ["essential", "analytics", "marketing", "personalization"].forEach(function (name) {
-        var s = document.createElement("script");
-        s.src = "js/" + name + ".js";
-        s.setAttribute("data-category", name);
-        document.head.appendChild(s);
-      });
-    }, 3000);
-  </script>
+  <!-- Fake tracking tags, one file per consent category -->
+  <script src="js/essential.js" data-category="essential"></script>
+  <script src="js/analytics.js" data-category="analytics"></script>
+  <script src="js/marketing.js" data-category="marketing"></script>
+  <script src="js/personalization.js" data-category="personalization"></script>
 </head>
 <body>
   <div class="notice">This is a fictional demo website for testing purposes. Larkspur Outfitters is not a real company.</div>
